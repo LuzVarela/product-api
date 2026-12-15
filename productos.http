@@ -1,0 +1,27 @@
+### 1. Crear producto (IntelliJ HTTP Client)
+< {% client.global.clear("productoId"); %}
+POST http://127.0.0.1:8080/api/products
+Content-Type: application/json
+
+{"name":"Teclado","precio":350.00,"stock":10}
+
+> {%
+    client.assert(response.status === 201 && response.body.id > 0, "POST no devolvio un ID");
+    client.global.set("productoId", String(response.body.id));
+%}
+
+### 2. Actualizar el producto creado arriba
+PUT http://127.0.0.1:8080/api/products/{{productoId}}
+Content-Type: application/json
+
+{"name":"Teclado USB","precio":375.00,"stock":8}
+
+> {% client.assert(response.status === 200 && response.body.stock === 8, "Fallo PUT"); %}
+
+### 3. Eliminar el producto creado arriba
+DELETE http://127.0.0.1:8080/api/products/{{productoId}}
+
+> {%
+    client.assert(response.status === 204, "Fallo DELETE");
+    client.global.clear("productoId");
+%}

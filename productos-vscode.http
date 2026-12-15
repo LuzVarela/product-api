@@ -1,0 +1,17 @@
+@url = http://127.0.0.1:8080/api/products
+
+### 1. Crear producto con REST Client de VS Code
+# @name crear
+POST {{url}}
+Content-Type: application/json
+
+{"name":"Teclado","precio":350.00,"stock":10}
+
+### 2. Actualizar el producto creado
+PUT {{url}}/{{crear.response.body.$.id}}
+Content-Type: application/json
+
+{"name":"Teclado USB","precio":375.00,"stock":8}
+
+### 3. Eliminar el producto creado
+DELETE {{url}}/{{crear.response.body.$.id}}
