@@ -23,6 +23,7 @@ public class ProductController {
         this.service = service;
     }
 
+
     // Consultar todos los productos
     @GetMapping
     public ResponseEntity<List<Produc>> findAll() {
