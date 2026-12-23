@@ -17,7 +17,6 @@ public class ProductController {
 
     private final ProductService service;
 
-
     // Inyección de dependencias por constructor
     public ProductController(ProductService service) {
         this.service = service;
